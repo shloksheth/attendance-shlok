@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting…</title>
+  <script>
+    window.onload = function () {
+      const now = new Date();
+
+      const hour = now.getHours();
+      const minute = now.getMinutes();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+
+      // Determine N.U.T.S. vs Clockwork
+      const weekday = now.getDay(); // 0=Sun, 1=Mon, ... 6=Sat
+      const org = (weekday === 2 || weekday === 4) ? "N.U.T.S." : "Clockwork";
+
+      // Determine Arriving vs Leaving
+      let status;
+
+      const isWeekend = (weekday === 0 || weekday === 6);
+
+      if (!isWeekend) {
+        // Weekday logic: cutoff is 4:10 PM
+        if (hour < 16 || (hour === 16 && minute < 10)) {
+          status = "Arriving";
+        } else {
+          status = "Leaving";
+        }
+      } else {
+        // Weekend logic: cutoff is 1:00 PM
+        if (hour < 13) {
+          status = "Arriving";
+        } else {
+          status = "Leaving";
+        }
+      }
+
+      const url =
+        "https://docs.google.com/forms/d/e/1FAIpQLSeQjlC_QnxZ0SUQuBsEZTCsoGuJnu6C660G9g_Zy6x2uRVY4w/viewform" +
+        `?entry.506639235_hour=${hour}` +
+        `&entry.506639235_minute=${minute}` +
+        `&entry.1756867001_year=${year}` +
+        `&entry.1756867001_month=${month}` +
+        `&entry.1756867001_day=${day}` +
+        `&entry.105562573=Sheth,+Shlok` +
+        `&entry.181165186=4806894496` +
+        `&entry.1668576181=9th+Grade` +
+        `&entry.2092502699=${encodeURIComponent(org)}` +
+        `&entry.126296504=${encodeURIComponent(status)}`;
+
+      window.location.href = url;
+    };
+  </script>
+</head>
+<body>
+  Redirecting…
+</body>
+</html>
